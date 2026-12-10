@@ -1,43 +1,38 @@
-﻿
-import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+﻿import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { site } from "@/config/site";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
-});
+const siteUrl = site.url.replace(/\/$/, "");
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0f1a",
+  themeColor: "#05070D",
   colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
-  title: { default: site.name, template: `%s | ${site.shortName}` },
+  title: {
+    default: `${site.name} | ${site.tagline}`,
+    template: `%s | ${site.name}`,
+  },
   description: site.description,
-  metadataBase: new URL("https://www.pdtsoftwares.co.ke"),
-
+  metadataBase: new URL(siteUrl),
+  applicationName: site.name,
+  authors: [{ name: site.author }],
+  creator: site.name,
+  publisher: site.name,
   alternates: {
     canonical: "/",
   },
-
   verification: {
     google: "google6cfe20291e189093",
   },
-
   icons: {
     icon: [
       { url: "/favicon.ico?v=1", sizes: "any" },
@@ -46,11 +41,10 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico?v=1",
     apple: "/apple-touch-icon.png?v=1",
   },
-
   openGraph: {
     title: site.name,
     description: site.description,
-    url: "https://www.pdtsoftwares.co.ke/",
+    url: siteUrl,
     siteName: site.name,
     type: "website",
     locale: "en_KE",
@@ -63,12 +57,15 @@ export const metadata: Metadata = {
       },
     ],
   },
-
   twitter: {
     card: "summary_large_image",
     title: site.name,
     description: site.description,
     images: ["/og.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -78,8 +75,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
-      <body className="antialiased">
+    <html
+      lang="en"
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+    >
+      <body className="font-sans antialiased">
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
@@ -92,6 +92,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

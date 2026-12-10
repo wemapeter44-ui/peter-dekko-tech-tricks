@@ -22,17 +22,20 @@ export function ScreenshotGallery({
             key={src}
             type="button"
             onClick={() => setActive(src)}
-            className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-[color:var(--color-border)] bg-black/40 focus:outline-none focus:ring-2 focus:ring-cyan-400"
             aria-label={`Open ${title} screenshot ${i + 1}`}
+            className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-bg-soft"
           >
             <Image
               src={src}
-              alt={`${title} screenshot ${i + 1}`}
+              alt=""
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-contain p-2 transition group-hover:scale-[1.02]"
+              className="object-contain p-2 transition duration-300 group-hover:scale-[1.02]"
             />
-            <span className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-md bg-black/60 text-white opacity-0 transition group-hover:opacity-100">
+            <span
+              aria-hidden="true"
+              className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-md bg-bg/80 text-foreground opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100"
+            >
               <Maximize2 size={14} />
             </span>
           </button>

@@ -56,7 +56,7 @@ export function Footer() {
             built to help ideas move forward.
           </p>
           <p className="mt-4 text-xs font-medium tracking-wide text-foreground/40">
-            SIMPLE. FAST. AFFORDABLE.
+            RELIABLE. PRACTICAL. BUILT TO LAST.
           </p>
         </div>
 
@@ -89,7 +89,7 @@ export function Footer() {
               <li key={label}>
                 <a href={href} className="group flex min-w-0 items-center gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/15 bg-accent/[0.07] text-accent transition duration-300 group-hover:border-accent/50 group-hover:bg-accent/15 group-hover:shadow-[0_0_22px_rgba(34,211,238,0.12)]">
-                    <Icon size={17} strokeWidth={1.8} />
+                    <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-xs text-foreground/40">{label}</span>
@@ -102,7 +102,7 @@ export function Footer() {
             ))}
             <li className="flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent-2/20 bg-accent-2/10 text-accent-2">
-                <MapPin size={17} strokeWidth={1.8} />
+                <MapPin size={17} strokeWidth={1.8} aria-hidden="true" />
               </span>
               <span className="min-w-0">
                 <span className="block text-xs text-foreground/40">Location</span>
@@ -120,8 +120,7 @@ export function Footer() {
             Connect
           </p>
           <p className="mt-4 text-sm leading-6 text-muted">
-            Follow the work, explore the technology, and keep up with what
-            we’re building.
+            Follow our latest projects and product updates.
           </p>
           <ul className="mt-4 space-y-3">
             {socials.map(({ label, href, Icon }) => (
@@ -134,11 +133,12 @@ export function Footer() {
                   aria-label={`${label} (opens in a new tab)`}
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] transition group-hover:border-accent/30 group-hover:bg-accent/10">
-                    <Icon size={16} />
+                    <Icon size={16} aria-hidden="true" />
                   </span>
                   {label}
                   <ArrowUpRight
                     size={13}
+                    aria-hidden="true"
                     className="text-foreground/30 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                   />
                 </a>
@@ -151,12 +151,10 @@ export function Footer() {
       <div className="border-t border-border">
         <Container className="flex flex-col gap-2 py-5 text-xs text-foreground/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} PDT Softwares. All rights
-            reserved.
+            © {new Date().getFullYear()} PDT Softwares. All rights reserved.
           </p>
           <p className="tracking-wide">
-            Built with purpose <span className="text-accent">✦</span> by PDT
-            Softwares
+            Designed and built by PDT Softwares
           </p>
         </Container>
       </div>

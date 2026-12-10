@@ -6,14 +6,14 @@ const items = [
   {
     icon: Code2,
     number: "01",
-    title: "Websites & Web Apps",
+    title: "Websites & web apps",
     desc: "Professional, responsive digital experiences that build credibility and help businesses serve customers online.",
   },
   {
     icon: Database,
     number: "02",
-    title: "Business Systems",
-    desc: "Purpose-built systems for schools and businesses, including records, inventory, management, and reporting.",
+    title: "Business systems",
+    desc: "Purpose-built systems for schools and businesses, including records, inventory, management and reporting.",
   },
   {
     icon: Workflow,
@@ -24,8 +24,8 @@ const items = [
   {
     icon: LifeBuoy,
     number: "04",
-    title: "IT Support & Maintenance",
-    desc: "Practical technical support, troubleshooting, updates, and maintenance to keep your digital tools running.",
+    title: "IT support & maintenance",
+    desc: "Practical technical support, troubleshooting, updates and maintenance to keep your digital tools running.",
   },
 ];
 
@@ -34,9 +34,9 @@ export function WhatIBuild() {
     <Section>
       <Container>
         <SectionHeading
-          eyebrow="What We Build"
+          eyebrow="What we build"
           title="Digital solutions with a purpose."
-          description="We combine practical thinking and modern technology to help businesses, schools, and individuals work smarter online."
+          description="We combine practical thinking and modern technology to help businesses, schools and individuals work smarter online."
         />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -47,7 +47,7 @@ export function WhatIBuild() {
             >
               <div className="mb-8 flex items-center justify-between">
                 <div className="grid h-12 w-12 place-items-center rounded-xl border border-accent/20 bg-accent/[0.08] text-accent transition duration-300 group-hover:border-accent/40 group-hover:bg-accent/[0.14]">
-                  <Icon size={22} strokeWidth={1.7} />
+                  <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
                 </div>
                 <span className="font-mono text-xs tracking-[0.2em] text-foreground/30 transition-colors group-hover:text-accent/70">
                   {number}

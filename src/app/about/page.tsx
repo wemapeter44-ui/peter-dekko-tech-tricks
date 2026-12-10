@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import type { ComponentType } from "react";
 import Link from "next/link";
 import * as Icons from "lucide-react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -10,21 +11,23 @@ import { services } from "@/data/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Web development, business systems, automation, and technical support by Peter Dekko Tech Tricks.",
+    "Websites, business systems, automation and technical support by PDT Softwares.",
 };
 
 const steps = [
-  { step: "01", title: "Discovery", desc: "We discuss your goals, requirements, and budget before choosing the right solution." },
-  { step: "02", title: "Planning", desc: "You receive a clear proposed approach, timeline, and cost before work begins." },
-  { step: "03", title: "Development", desc: "I build in stages, sharing progress so you can review and give feedback." },
-  { step: "04", title: "Launch & Support", desc: "We prepare your solution for launch, with documentation and support options." },
+  { step: "01", title: "Discovery", desc: "We discuss your goals, requirements and budget before choosing the right solution." },
+  { step: "02", title: "Planning", desc: "You receive a clear proposed approach, timeline and cost before work begins." },
+  { step: "03", title: "Development", desc: "We build in stages, sharing progress so you can review and give feedback." },
+  { step: "04", title: "Launch & support", desc: "We prepare your solution for launch, with documentation and support options." },
 ];
+
+type IconComponent = ComponentType<{ size?: number }>;
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
-        badge="PDT SOFTWARES · OUR SERVICES"
+        badge="PDT Softwares · Our services"
         eyebrow="What we do"
         title="Digital solutions built around your goals."
         description="From your first business website to custom software and automation, get practical technology designed to help you work smarter and grow with confidence."
@@ -37,24 +40,26 @@ export default function ServicesPage() {
       <Section className="pt-0">
         <Container>
           <SectionHeading
-            eyebrow="What I offer"
+            eyebrow="What we offer"
             title="Services for real-world needs"
-            description="Choose a service to get started, or contact me if you need a combination of solutions."
+            description="Choose a service to get started, or contact us if you need a combination of solutions."
           />
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, index) => {
               const Icon =
-                (Icons as unknown as Record<string, React.ComponentType<{ size?: number }>>)[
-                  s.icon
-                ] ?? Icons.Sparkles;
+                (Icons as unknown as Record<string, IconComponent>)[s.icon] ??
+                Icons.Sparkles;
 
               return (
                 <article
                   key={s.slug}
                   className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/30 hover:bg-white/[0.04] hover:shadow-[0_16px_45px_rgba(34,211,238,0.06)]"
                 >
-                  <div className="absolute right-5 top-5 text-xs font-semibold tracking-widest text-foreground/20">
+                  <div
+                    aria-hidden="true"
+                    className="absolute right-5 top-5 text-xs font-semibold tracking-widest text-foreground/20"
+                  >
                     {String(index + 1).padStart(2, "0")}
                   </div>
 
@@ -78,7 +83,11 @@ export default function ServicesPage() {
                         key={d}
                         className="flex items-start gap-2.5 text-sm leading-5 text-foreground/65"
                       >
-                        <CheckCircle2 className="mt-0.5 shrink-0 text-accent" size={15} />
+                        <CheckCircle2
+                          aria-hidden="true"
+                          className="mt-0.5 shrink-0 text-accent"
+                          size={15}
+                        />
                         <span>{d}</span>
                       </li>
                     ))}
@@ -92,6 +101,7 @@ export default function ServicesPage() {
                       Enquire about this service
                       <ArrowRight
                         size={15}
+                        aria-hidden="true"
                         className="transition-transform group-hover:translate-x-1"
                       />
                     </Link>
@@ -140,11 +150,11 @@ export default function ServicesPage() {
                   Let’s build something useful.
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-muted">
-                  Tell me what you’re trying to achieve. We’ll discuss your needs and find a practical way forward.
+                  Tell us what you’re trying to achieve. We’ll discuss your needs and find a practical way forward.
                 </p>
               </div>
               <Link href="/contact" className="btn-primary shrink-0">
-                Start a conversation <ArrowRight size={16} />
+                Start a conversation <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>

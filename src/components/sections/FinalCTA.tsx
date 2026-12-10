@@ -8,9 +8,9 @@ export function FinalCTA() {
   return (
     <Section>
       <Container>
-        <div className="surface relative overflow-hidden p-10 sm:p-14">
+        <div className="surface relative overflow-hidden p-8 sm:p-12 lg:p-14">
           <div
-            aria-hidden
+            aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10"
             style={{
               background:
@@ -21,8 +21,8 @@ export function FinalCTA() {
           <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
             Have a project in mind?
           </h2>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-muted sm:text-base">
-            Tell me what you're trying to build. I'll reply with honest feedback and next steps.
+          <p className="mt-3 max-w-xl text-sm leading-6 text-[color:var(--color-muted)] sm:text-base">
+            Tell us what you want to build. We'll reply within two working days with honest feedback and clear next steps.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -30,14 +30,17 @@ export function FinalCTA() {
               Start a conversation
               <ArrowRight
                 size={16}
+                aria-hidden="true"
                 className="transition-transform duration-300 group-hover:translate-x-1"
               />
             </Link>
 
-            <a href={`mailto:${site.email}`} className="btn-secondary min-h-12 px-6">
-              <Mail size={16} />
-              Email me directly
-            </a>
+            {site.email ? (
+              <a href={`mailto:${site.email}`} className="btn-secondary min-h-12 px-6">
+                <Mail size={16} aria-hidden="true" />
+                Email us directly
+              </a>
+            ) : null}
           </div>
         </div>
       </Container>

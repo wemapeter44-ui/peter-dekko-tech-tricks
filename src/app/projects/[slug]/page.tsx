@@ -1,15 +1,18 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Code2 as Github } from "lucide-react";
-import { Container, Section } from "@/components/layout/Section";
+import { ArrowLeft, Check, ExternalLink } from "lucide-react";
+import { Section } from "@/components/layout/Section";
+import { Container } from "@/components/layout/Container";
+import { ScreenshotGallery } from "@/components/shared/ScreenshotGallery";
 import { projects } from "@/data/projects";
 
 type Params = { slug: string };
 
+const panel = "surface p-6 sm:p-8";
+
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -36,113 +39,130 @@ export default async function ProjectPage({
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
+  const isLive = Boolean(project.liveUrl);
+  const screenshots = project.screenshots ?? [];
+
   return (
     <>
-      <Section>
+      <Section className="pb-10 pt-14">
         <Container>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-sm text-[color:var(--color-muted)] hover:text-cyan-400"
+            className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
           >
-            <ArrowLeft size={14} /> All projects
+            <ArrowLeft size={14} aria-hidden="true" /> All projects
           </Link>
-          <h1 className="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">
-            {project.name}
-          </h1>
-          <p className="mt-3 max-w-2xl text-base text-[color:var(--color-muted)] sm:text-lg">
+
+          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+            Project by PDT Softwares
+          </p>
+
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <h1 className="min-w-0 break-words text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              {project.name}
+            </h1>
+            {isLive ? (
+              <span className="rounded-full border border-emerald-400/30 px-3 py-1 text-xs font-medium text-emerald-300">
+                Live
+              </span>
+            ) : null}
+          </div>
+
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             {project.summary}
           </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            {isLive ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary px-5 py-3"
+              >
+                Visit live site
+                <ExternalLink size={15} aria-hidden="true" />
+              </a>
+            ) : null}
+            <Link href="/contact" className="btn-secondary px-5 py-3">
+              Discuss a similar project
+            </Link>
+          </div>
         </Container>
       </Section>
 
-      {project.screenshots && project.screenshots.length > 0 ? (
+      {screenshots.length > 0 ? (
         <Section className="pt-0">
           <Container>
-            <h2 className="mb-6 text-lg font-semibold">Screenshots</h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {project.screenshots.map((src, i) => (
-                <div
-                  key={src}
-                  className="relative aspect-[16/10] bg-black/40 overflow-hidden rounded-xl border border-[color:var(--color-border)]"
-                >
-                  <Image
-                    src={src}
-                    alt={`${project.name} screenshot ${i + 1}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-contain p-2 transition hover:scale-[1.02]"
-                  />
-                </div>
-              ))}
-            </div>
+            <ScreenshotGallery screenshots={screenshots} title={project.name} />
           </Container>
         </Section>
       ) : null}
 
       <Section className="pt-0">
-        <Container className="grid gap-10 lg:grid-cols-3">
-          <div className="space-y-10 lg:col-span-2">
-            <div>
-              <h2 className="text-lg font-semibold">Problem</h2>
-              <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-muted)]">
-                {project.problem}
-              </p>
-            </div>
-            <div>
-              <h2 className="text-lg font-semibold">Solution</h2>
-              <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-muted)]">
-                {project.solution}
-              </p>
-            </div>
-            <div>
-              <h2 className="text-lg font-semibold">Key features</h2>
-              <ul className="mt-3 space-y-2 text-sm text-[color:var(--color-muted)]">
-                {project.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <Container className="grid gap-6 lg:grid-cols-3">
+          <div className="min-w-0 space-y-6 lg:col-span-2">
+            <article className={panel}>
+              <h2 className="text-lg font-semibold text-foreground">The problem</h2>
+              <p className="mt-3 text-sm leading-7 text-muted">{project.problem}</p>
+            </article>
+
+            <article className={panel}>
+              <h2 className="text-lg font-semibold text-foreground">The solution</h2>
+              <p className="mt-3 text-sm leading-7 text-muted">{project.solution}</p>
+            </article>
+
+            {project.features.length > 0 ? (
+              <article className={panel}>
+                <h2 className="text-lg font-semibold text-foreground">
+                  Implemented capabilities
+                </h2>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {project.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-start gap-2.5 text-sm leading-6 text-muted"
+                    >
+                      <Check size={16} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
+                      <span className="min-w-0 break-words">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ) : null}
           </div>
 
-          <aside className="surface h-fit p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[color:var(--color-muted)]">
-              Tech
+          <aside className="surface h-fit p-6 lg:sticky lg:top-24">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+              Status
             </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {project.tech.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-md border border-[color:var(--color-border)] px-2 py-0.5 text-[11px] text-[color:var(--color-muted)]"
-                >
-                  {t}
-                </span>
-              ))}
+            <p className="mt-2 text-sm text-foreground">
+              {isLive ? "Live" : "Project details"}
+            </p>
+
+            {project.tech.length > 0 ? (
+              <>
+                <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-muted">
+                  Built with
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {project.tech.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-md border border-border px-2 py-1 text-[11px] text-foreground/75"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+
+            <div className="mt-6 border-t border-border pt-6">
+              <Link href="/projects" className="btn-secondary w-full">
+                All projects
+              </Link>
             </div>
-
-            {project.liveUrl ? (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-cyan-300"
-              >
-                Live demo <ExternalLink size={14} />
-              </a>
-            ) : null}
-
-            {project.repoUrl ? (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[color:var(--color-border)] px-4 py-2.5 text-sm font-semibold transition hover:border-cyan-400/50"
-              >
-                Source code <Github size={14} />
-              </a>
-            ) : null}
           </aside>
         </Container>
       </Section>
