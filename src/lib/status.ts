@@ -22,6 +22,7 @@ export const productStatusStyles: Record<
   },
 };
 
+// Only products people can actually use get a launch link
 export function hasPublicApp(status: ProductStatus, url?: string) {
-  return Boolean(url) && status !== "planned";
+  return Boolean(url) && (status === "live" || status === "beta");
 }

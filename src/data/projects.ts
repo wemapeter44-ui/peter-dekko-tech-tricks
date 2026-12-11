@@ -5,20 +5,20 @@ export const projects: Project[] = [
     slug: "smart-mwalimu",
     name: "Smart Mwalimu",
     summary:
-      "A CBE-ready teacher portal for Kenyan secondary schools — timetable, register, marks, reports, and AI assistance in one dashboard.",
+      "A CBE-ready teacher portal for Kenyan secondary schools, bringing timetable, register, marks, reports and AI assistance into one dashboard.",
     problem:
-      "Kenyan secondary schools transitioning to CBE rely on paper registers, handwritten mark sheets, and WhatsApp for coordination — costing teachers hours every week.",
+      "Kenyan secondary schools moving to the Competency-Based Curriculum (CBC) often rely on paper registers, handwritten mark sheets and WhatsApp for coordination. This takes teachers hours every week.",
     solution:
-      "A mobile-first web app that unifies the teacher's daily workflow: live timetable, attendance register, CBE marks entry (EE/ME/AE/BE), printable competency-based report cards, staff announcements, and a Gemini-powered teaching assistant.",
+      "A mobile-friendly web app that brings the teacher's daily workflow together: a personal timetable, an attendance register, CBC marks entry (EE, ME, AE, BE), printable competency-based report cards, staff announcements, and a Gemini-powered teaching assistant.",
     features: [
-      "Live personal timetable with auto-refreshed class status",
-      "Student roster with performance trends and per-student profiles",
-      "Class register with auto-syncing attendance and printable A4 output",
-      "CBE marks entry with auto-generated teacher comments",
+      "Personal timetable with current class status",
+      "Student roster with per-student profiles",
+      "Class register with printable A4 output",
+      "CBC marks entry with suggested teacher comments",
       "Competency-based report cards (print-ready A4)",
       "Staff announcements and resource library",
-      "Real-time notifications and PWA push",
-      "AI teaching assistant (Gemini) — lesson plans, exam questions, class insights",
+      "Notifications for staff updates",
+      "AI teaching assistant (Gemini) for lesson plans, exam questions and class insights",
     ],
     tech: [
       "React (Vite)",

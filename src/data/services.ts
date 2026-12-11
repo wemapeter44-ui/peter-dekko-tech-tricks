@@ -5,7 +5,7 @@ export const services: Service[] = [
     slug: "website-design-development",
     title: "Website Design & Development",
     description:
-      "Professional, responsive websites for businesses, institutions and organizations that need a clear online presence.",
+      "Professional, responsive websites for businesses, institutions and organisations that need a clear online presence.",
     problems: [
       "Outdated or incomplete websites that do not represent the organisation well",
       "No clear place for services, contact details or product information",
@@ -53,7 +53,7 @@ export const services: Service[] = [
     slug: "business-management-systems",
     title: "Business Management Systems",
     description:
-      "Digital systems that help organizations manage operations, records and day-to-day processes.",
+      "Digital systems that help organisations manage operations, records and day-to-day processes.",
     problems: [
       "Records stored in disconnected files and notebooks",
       "Limited visibility into operations and reporting",
@@ -69,7 +69,7 @@ export const services: Service[] = [
       "Role-based access for staff",
       "Reports and dashboards",
       "Data organised for daily use",
-      "Training and handover",
+      "User guidance and handover",
     ],
     icon: "LayoutDashboard",
   },
@@ -117,7 +117,7 @@ export const services: Service[] = [
       "Connections between systems",
       "Scheduled reports and data syncing",
       "Notifications for key events",
-      "Monitoring after launch",
+      "Post-launch checks",
     ],
     icon: "Workflow",
   },
@@ -158,12 +158,12 @@ export const services: Service[] = [
     applications: [
       "Website and application maintenance",
       "Bug fixes and small improvements",
-      "Ongoing technical support retainers",
+      "Ongoing technical support arrangements",
     ],
     deliverables: [
       "Fixes for issues as they arise",
       "Updates to keep your website or system current",
-      "Backup support",
+      "Backup guidance",
       "Ongoing technical assistance",
       "Small changes and improvements",
     ],

@@ -5,10 +5,10 @@
    ============================================================ */
 
 @theme {
-  --color-bg: #05070d;
-  --color-bg-soft: #0a101c;
-  --color-surface: #101827;
-  --color-border: rgba(148, 163, 184, 0.14);
+  --color-bg: #0b1222;
+  --color-bg-soft: #111a2e;
+  --color-surface: #16213a;
+  --color-border: rgba(148, 163, 184, 0.16);
   --color-foreground: #f8fafc;
   --color-muted: #94a3b8;
   --color-accent: #22d3ee;
@@ -29,31 +29,66 @@
 
 :root {
   color-scheme: dark;
-  --shadow-soft: 0 18px 50px rgba(0, 0, 0, 0.35);
-}
-
-* {
-  border-color: var(--color-border);
+  --shadow-soft: 0 18px 50px rgba(2, 6, 18, 0.45);
+  --shadow-card: 0 1px 2px rgba(2, 6, 18, 0.3), 0 10px 30px rgba(2, 6, 18, 0.25);
 }
 
 @layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
 
   body {
+    position: relative;
     min-height: 100vh;
-    background:
-      radial-gradient(1200px 600px at 10% -10%, rgba(34, 211, 238, 0.08), transparent 55%),
-      radial-gradient(900px 500px at 90% 0%, rgba(99, 102, 241, 0.07), transparent 50%),
-      var(--color-bg);
+    background-color: var(--color-bg);
+    background-image:
+      radial-gradient(1000px 560px at 12% -10%, rgba(34, 211, 238, 0.2), transparent 60%),
+      radial-gradient(900px 500px at 92% 2%, rgba(99, 102, 241, 0.17), transparent 62%),
+      radial-gradient(700px 420px at 50% -6%, rgba(125, 211, 252, 0.1), transparent 70%),
+      radial-gradient(800px 500px at 50% 112%, rgba(34, 211, 238, 0.08), transparent 60%),
+      linear-gradient(180deg, #13203a 0%, #0c1426 38%, #070b16 100%);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Dot grid across the top, fading out as you scroll */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 25%, transparent 82%);
+    mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 25%, transparent 82%);
+  }
+
+  /* Film grain and vignette: adds texture and darkens the corners for depth */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(2, 6, 18, 0.6) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.9;
+  }
+
+  section {
+    position: relative;
   }
 
   h1,
@@ -77,6 +112,23 @@
     height: auto;
   }
 
+  /* 16px prevents iPhones from zooming in when a field is tapped */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
   ::selection {
     background: rgba(34, 211, 238, 0.28);
     color: #ffffff;
@@ -85,6 +137,7 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+    border-radius: 4px;
   }
 
   a {
@@ -104,7 +157,15 @@
     position: relative;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xl);
-    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    background-color: var(--color-surface);
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.012) 60%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      var(--shadow-card);
   }
 
   .surface-raised {
@@ -112,10 +173,12 @@
     border-radius: var(--radius-xl);
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.035),
-      rgba(255, 255, 255, 0.01)
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.015)
     );
-    box-shadow: var(--shadow-soft);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      var(--shadow-soft);
   }
 
   .eyebrow {
@@ -144,12 +207,12 @@
       box-shadow 0.2s ease;
   }
 
-  .btn-primary:hover {
+  .btn-primary:hover:not(:disabled) {
     background: #67e8f9;
-    box-shadow: 0 0 0 1px rgba(103, 232, 249, 0.25);
+    box-shadow: 0 8px 24px rgba(34, 211, 238, 0.22);
   }
 
-  .btn-primary:active {
+  .btn-primary:active:not(:disabled) {
     transform: translateY(1px);
   }
 
@@ -159,21 +222,21 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 2.75rem;
-    border: 1px solid rgba(148, 163, 184, 0.24);
+    border: 1px solid rgba(148, 163, 184, 0.26);
     border-radius: var(--radius-md);
     padding: 0.75rem 1.25rem;
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--color-foreground);
-    background: rgba(16, 24, 39, 0.55);
+    background: rgba(22, 33, 58, 0.6);
     transition:
       border-color 0.2s ease,
       background-color 0.2s ease;
   }
 
-  .btn-secondary:hover {
+  .btn-secondary:hover:not(:disabled) {
     border-color: rgba(34, 211, 238, 0.45);
-    background: rgba(148, 163, 184, 0.08);
+    background: rgba(148, 163, 184, 0.1);
   }
 
   .field-input {
@@ -231,10 +294,6 @@
     margin-bottom: 0.75rem;
     color: var(--color-foreground);
   }
-}
-
-section {
-  position: relative;
 }
 
 @keyframes fade-up {

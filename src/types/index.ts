@@ -12,7 +12,6 @@ export type Product = {
   status: ProductStatus;
   category?: string;
   screenshots?: string[];
-  demoUrl?: string;
   ctaLabel: string;
   ctaUrl: string;
   featured?: boolean;

@@ -75,10 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
-    >
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="font-sans antialiased">
         <a href="#main-content" className="skip-link">
           Skip to content
@@ -91,7 +88,12 @@ export default function RootLayout({
         >
           {children}
         </main>
-        <Footer />
+
+        {/* Extra bottom space on phones so the fixed WhatsApp button never covers footer text */}
+        <div className="pb-24 sm:pb-0">
+          <Footer />
+        </div>
+
         <WhatsAppButton />
       </body>
     </html>

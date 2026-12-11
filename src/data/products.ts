@@ -8,7 +8,7 @@ export const products: Product[] = [
     description:
       "PDT Shule is a school management platform designed for Kenyan schools. It helps institutions manage academic and administrative activities through one digital system.",
     problem:
-      "Schools handle student records, assessments, attendance, timetables and communication across disconnected tools and paper processes. PDT Shule brings these workflows into a structured platform with role-based access and school-level data isolation.",
+      "Schools handle student records, assessments, attendance, timetables and communication across disconnected tools and paper processes. PDT Shule brings these workflows into one structured platform with role-based access and school-level data separation.",
     features: [
       "Student profiles and academic records",
       "Class and stream management",
@@ -18,7 +18,7 @@ export const products: Product[] = [
       "Timetables and school announcements",
       "Teacher tools with role-based access",
       "Multi-school management from one platform",
-      "Designed to support Kenyan school workflows including CBC and 8-4-4 contexts",
+      "Designed to support Kenyan school workflows, including CBC and 8-4-4 contexts",
     ],
     benefits: [
       "Centralised student and academic information",
@@ -35,7 +35,7 @@ export const products: Product[] = [
       "Supabase Edge Functions",
       "Vercel",
     ],
-    status: "live",
+    status: "beta",
     category: "Education Technology",
     logo: "/logo.jpeg",
     screenshots: ["/products/pdt-shule/showcase.png"],
@@ -55,7 +55,7 @@ export const products: Product[] = [
       "Stock and inventory organisation",
       "Monitoring of stock operations",
       "Business-focused inventory workflows",
-      "Secure access to stock records",
+      "Access to stock records",
     ],
     benefits: [
       "Clearer visibility into inventory",
@@ -106,12 +106,12 @@ export const products: Product[] = [
     name: "PDT AI",
     tagline: "An offline AI assistant for your device.",
     description:
-      "PDT AI is an offline AI assistant project exploring AI chat functionality without requiring a continuous internet connection for model inference.",
+      "PDT AI is an offline AI assistant project exploring AI chat that runs on the user's own device, without requiring a continuous internet connection for model inference.",
     problem:
-      "Many AI assistants depend on always-on connectivity. PDT AI explores a device-centred approach where conversations can continue without relying on a continuous internet connection for inference.",
+      "Many AI assistants depend on always-on connectivity. PDT AI explores a device-centred approach where conversations can continue with limited or no internet connection.",
     features: [
-      "AI chat on the user’s own device",
-      "Designed to work without continuous internet for model inference",
+      "AI chat on the user's own device",
+      "Being explored to work without continuous internet for model inference",
       "Focused exploration of offline assistant workflows",
     ],
     benefits: [

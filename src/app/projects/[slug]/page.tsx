@@ -114,9 +114,7 @@ export default async function ProjectPage({
 
             {project.features.length > 0 ? (
               <article className={panel}>
-                <h2 className="text-lg font-semibold text-foreground">
-                  Implemented capabilities
-                </h2>
+                <h2 className="text-lg font-semibold text-foreground">Key features</h2>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                   {project.features.map((feature) => (
                     <li
@@ -132,12 +130,12 @@ export default async function ProjectPage({
             ) : null}
           </div>
 
-          <aside className="surface h-fit p-6 lg:sticky lg:top-24">
+          <aside aria-label="Project details" className="surface h-fit p-6 lg:sticky lg:top-24">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted">
               Status
             </p>
             <p className="mt-2 text-sm text-foreground">
-              {isLive ? "Live" : "Project details"}
+              {isLive ? "Live" : "Case study"}
             </p>
 
             {project.tech.length > 0 ? (
