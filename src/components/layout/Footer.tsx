@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { IconType } from "react-icons";
-import { FaGithub, FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import { FaFacebookF, FaGithub, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { site } from "@/config/site";
@@ -10,6 +10,7 @@ import { Container } from "./Container";
 export function Footer() {
   // Only socials that have a link filled in site.ts are shown
   const socials: Array<{ label: string; href: string; Icon: IconType }> = [
+    { label: "Facebook", href: site.socials.facebook, Icon: FaFacebookF },
     { label: "GitHub", href: site.socials.github, Icon: FaGithub },
     { label: "LinkedIn", href: site.socials.linkedin, Icon: FaLinkedinIn },
     { label: "X", href: site.socials.x, Icon: FaXTwitter },

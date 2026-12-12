@@ -7,7 +7,8 @@
   tagline: "Technology built to move businesses forward.",
   description:
     "PDT Softwares builds modern software, business systems and digital solutions designed to solve real-world problems for businesses, schools and organizations.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://pdtsoftwares.co.ke",
+  // Server-side only (no NEXT_PUBLIC_ prefix). Falls back to the live domain.
+  url: process.env.SITE_URL ?? "https://www.pdtsoftwares.co.ke",
   email: "wemapeter44@gmail.com",
   phone: "0141602158",
   location: "Mombasa, Kenya",
@@ -21,6 +22,7 @@
     { label: "Contact", href: "/contact" },
   ],
   socials: {
+    facebook: "https://www.facebook.com/peter.wema.965",
     github: "https://github.com/wemapeter44-ui",
     linkedin: "",
     x: "",
